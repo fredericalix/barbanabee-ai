@@ -1,0 +1,19 @@
+{
+  "name": "barbanee-ai",
+  "version": "1.0.0",
+  "description": "Extension Chrome pour l'assistance à l'écriture et la lecture avec LM Studio",
+  "scripts": {
+    "build": "tsc && npm run copy-assets",
+    "copy-assets": "mkdir -p dist/popup dist/options dist/styles dist/icons dist/sidepanel && cp -r public/* dist/ && cp manifest.json dist/ && cp src/popup/popup.html dist/popup/ && cp src/popup/popup.css dist/popup/ && cp src/options/options.html dist/options/ && cp src/options/options.css dist/options/ && cp src/styles/overlay.css dist/styles/ && cp src/sidepanel/sidepanel.html dist/sidepanel/ && cp src/sidepanel/sidepanel.css dist/sidepanel/",
+    "fix-content-script": "sed -i '' 's/export {};//g' dist/content/index.js && sed -i '' 's/export {};//g' dist/sidepanel/sidepanel.js",
+    "postbuild": "npm run fix-content-script",
+    "watch": "tsc --watch",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/chrome": "^0.0.260"
+  },
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbanee AI</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="panel-container">
+    <!-- Header -->
+    <header class="panel-header">
+      <h1 class="panel-title">Barbanee AI</h1>
+      <button id="settings-btn" class="icon-button" title="Paramètres">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="generate">Générer</button>
+      <button class="tab" data-tab="correct">Corriger</button>
+      <button class="tab" data-tab="translate">Traduire</button>
+      <button class="tab" data-tab="summarize">Résumer</button>
+    </nav>
+
+    <!-- Tab Content: Generate -->
+    <section id="generate-tab" class="tab-content active">
+      <div class="section-title">Générer du texte</div>
+      <div class="form-group">
+        <label for="prompt-input">Votre prompt</label>
+        <textarea
+          id="prompt-input"
+          placeholder="Ex: Rédige un mail poli pour annoncer un retard de livraison..."
+          rows="4"
+        ></textarea>
+      </div>
+      <button id="generate-btn" class="primary-button">
+        <span class="button-text">Générer</span>
+        <span class="button-loader hidden"></span>
+      </button>
+
+      <div id="generate-result" class="result-box hidden">
+        <div class="result-header">
+          <span>Texte généré</span>
+          <div class="result-actions">
+            <button id="copy-result-btn" class="small-button">Copier</button>
+            <button id="insert-result-btn" class="small-button primary">Insérer</button>
+          </div>
+        </div>
+        <div id="result-content" class="result-content"></div>
+      </div>
+    </section>
+
+    <!-- Tab Content: Correct -->
+    <section id="correct-tab" class="tab-content hidden">
+      <div class="section-title">Correction orthographique</div>
+      <p class="description">
+        Sélectionnez du texte sur la page, puis cliquez sur Corriger pour corriger l'orthographe et la grammaire.
+      </p>
+
+      <div id="correct-text-box" class="selected-text-box hidden">
+        <div class="selected-text-label">Texte à corriger :</div>
+        <div id="correct-text-content" class="selected-text-content"></div>
+      </div>
+
+      <button id="correct-btn" class="primary-button">
+        <span class="button-text">Corriger la sélection</span>
+        <span class="button-loader hidden"></span>
+      </button>
+
+      <div id="correct-result" class="result-box hidden">
+        <div class="result-header">
+          <span>Texte corrigé</span>
+          <div class="result-actions">
+            <button id="copy-correct-btn" class="small-button">Copier</button>
+            <button id="insert-correct-btn" class="small-button primary">Remplacer</button>
+          </div>
+        </div>
+        <div id="correct-content" class="result-content"></div>
+      </div>
+    </section>
+
+    <!-- Tab Content: Summarize -->
+    <section id="summarize-tab" class="tab-content hidden">
+      <div class="section-title">Résumer la page</div>
+      <p class="description">
+        Cliquez pour résumer le contenu de la page actuelle.
+      </p>
+      <button id="summarize-btn" class="primary-button">
+        <span class="button-text">Résumer cette page</span>
+        <span class="button-loader hidden"></span>
+      </button>
+
+      <div id="summary-result" class="result-box hidden">
+        <div class="result-header">
+          <span id="summary-title">Résumé</span>
+          <button id="copy-summary-btn" class="small-button">Copier</button>
+        </div>
+        <div id="summary-content" class="result-content"></div>
+      </div>
+    </section>
+
+    <!-- Tab Content: Translate -->
+    <section id="translate-tab" class="tab-content hidden">
+      <div class="section-title">Traduire</div>
+      <p class="description">
+        Sélectionnez du texte sur la page, puis cliquez sur Traduire.
+      </p>
+
+      <div class="form-group">
+        <label for="translate-lang">Langue cible</label>
+        <select id="translate-lang">
+          <option value="français">Français</option>
+          <option value="anglais">Anglais</option>
+          <option value="espagnol">Espagnol</option>
+          <option value="allemand">Allemand</option>
+          <option value="italien">Italien</option>
+          <option value="portugais">Portugais</option>
+          <option value="chinois">Chinois</option>
+          <option value="japonais">Japonais</option>
+          <option value="arabe">Arabe</option>
+        </select>
+      </div>
+
+      <div id="selected-text-box" class="selected-text-box hidden">
+        <div class="selected-text-label">Texte sélectionné :</div>
+        <div id="selected-text-content" class="selected-text-content"></div>
+      </div>
+
+      <button id="translate-btn" class="primary-button">
+        <span class="button-text">Traduire la sélection</span>
+        <span class="button-loader hidden"></span>
+      </button>
+
+      <div id="translate-result" class="result-box hidden">
+        <div class="result-header">
+          <span>Traduction</span>
+          <div class="result-actions">
+            <button id="copy-translate-btn" class="small-button">Copier</button>
+            <button id="insert-translate-btn" class="small-button primary">Remplacer</button>
+          </div>
+        </div>
+        <div id="translate-content" class="result-content"></div>
+      </div>
+    </section>
+
+    <!-- Status/Error Message -->
+    <div id="status-message" class="status-message hidden"></div>
+  </div>
+
+  <script src="sidepanel.js" type="module"></script>
+</body>
+</html>

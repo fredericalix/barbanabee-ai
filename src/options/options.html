@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paramètres - Barbanee AI</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="options-container">
+    <header class="options-header">
+      <h1>Paramètres de Barbanee AI</h1>
+      <p class="subtitle">Configurez votre connexion à LM Studio et vos préférences</p>
+    </header>
+
+    <main class="options-main">
+      <!-- Section API -->
+      <section class="options-section">
+        <h2>Connexion à LM Studio</h2>
+
+        <div class="form-group">
+          <label for="api-url">URL de l'API</label>
+          <input
+            type="url"
+            id="api-url"
+            placeholder="http://localhost:1234/v1/chat/completions"
+          >
+          <p class="help-text">
+            L'URL de l'API compatible OpenAI de LM Studio.
+            Par défaut : http://localhost:1234/v1/chat/completions
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="model-name">Nom du modèle</label>
+          <input
+            type="text"
+            id="model-name"
+            placeholder="local-model"
+          >
+          <p class="help-text">
+            Le nom du modèle à utiliser. LM Studio utilise généralement "local-model".
+          </p>
+        </div>
+
+        <div class="form-group">
+          <button id="test-connection-btn" class="secondary-button">
+            Tester la connexion
+          </button>
+          <div id="connection-status" class="connection-status hidden"></div>
+        </div>
+      </section>
+
+      <!-- Section Traduction -->
+      <section class="options-section">
+        <h2>Traduction</h2>
+
+        <div class="form-group">
+          <label for="default-language">Langue par défaut</label>
+          <select id="default-language">
+            <option value="français">Français</option>
+            <option value="anglais">Anglais</option>
+            <option value="espagnol">Espagnol</option>
+            <option value="allemand">Allemand</option>
+            <option value="italien">Italien</option>
+            <option value="portugais">Portugais</option>
+            <option value="chinois">Chinois</option>
+            <option value="japonais">Japonais</option>
+            <option value="arabe">Arabe</option>
+          </select>
+          <p class="help-text">
+            La langue cible par défaut pour les traductions.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section Résumé -->
+      <section class="options-section">
+        <h2>Résumé</h2>
+
+        <div class="form-group">
+          <label>Style de résumé</label>
+          <div class="radio-group">
+            <label class="radio-label">
+              <input type="radio" name="summary-style" value="short" checked>
+              <span class="radio-text">
+                <strong>Court</strong>
+                <span class="radio-description">5 à 10 phrases, idéal pour un aperçu rapide</span>
+              </span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="summary-style" value="detailed">
+              <span class="radio-text">
+                <strong>Détaillé</strong>
+                <span class="radio-description">10 à 20 phrases, avec structure thématique</span>
+              </span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <section class="options-actions">
+        <button id="save-btn" class="primary-button">
+          Enregistrer les paramètres
+        </button>
+        <button id="reset-btn" class="danger-button">
+          Réinitialiser
+        </button>
+      </section>
+
+      <!-- Status -->
+      <div id="save-status" class="save-status hidden"></div>
+    </main>
+
+    <footer class="options-footer">
+      <p>Barbanee AI v1.0.0 - Extension d'assistance à l'écriture avec LM Studio</p>
+    </footer>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>
